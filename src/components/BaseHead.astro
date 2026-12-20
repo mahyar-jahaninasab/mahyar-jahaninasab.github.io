@@ -1,7 +1,7 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
+// Global <head>. global.css is imported here so every page gets it.
 import '../styles/global.css';
+import { person } from '../data/profile';
 
 export interface Props {
 	title: string;
@@ -11,29 +11,45 @@ export interface Props {
 }
 
 const { title, description, image = '/profile.webp', ogType = 'website' } = Astro.props;
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: person.name,
+	jobTitle: "AI Engineer",
+	affiliation: { "@type": "Organization", name: "Monash University" },
+	url: Astro.site?.toString(),
+	image: new URL('/profile.webp', Astro.site ?? Astro.url).toString(),
+	address: { "@type": "PostalAddress", addressLocality: "Melbourne", addressCountry: "AU" },
+	sameAs: [person.links.linkedin, person.links.github, person.links.scholar],
+	knowsAbout: ["Large language models", "AI agents", "Retrieval-augmented generation", "Neuro-symbolic planning", "Physics-informed machine learning", "Python"],
+};
 ---
 
-<!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? Astro.url)} />
 
-<!-- Primary Meta Tags -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 
-<!-- Open Graph / Facebook -->
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.url)} />
 
-<!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

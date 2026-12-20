@@ -6,5 +6,14 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://mahyar-jahaninasab.github.io',
-  integrations: [mdx(), sitemap(), tailwind()]
+  devToolbar: { enabled: false },
+  integrations: [mdx(), sitemap(), tailwind()],
+  // Old pages folded into the one-page home. Keeps existing links working.
+  redirects: {
+    '/professional_resume': '/#experience',
+    '/list_of_publications': '/publications/',
+    '/projects': '/#experience',
+    '/services': '/',
+    '/store': '/',
+  },
 });

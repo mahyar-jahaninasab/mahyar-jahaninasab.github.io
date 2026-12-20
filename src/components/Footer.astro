@@ -1,13 +1,20 @@
 ---
-const today = new Date();
+import { person } from "../data/profile";
+const year = new Date().getFullYear();
 ---
 
-<footer class="footer footer-center block mb-5 pt-10">
-  <div class="pb-2">
-    &copy; 2024 Mahyar
-  </div>
-  <div class="inline opacity-75">
-    Built with <a href="" target="_blank" class="font-bold">Astrofy</a>. Original template © 2022 Manuel Ernesto.
+<footer class="mt-24 border-t-2" style="border-color: var(--ink);">
+  <div class="wrap flex flex-col gap-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-2.5">
+      <span class="chip-ink bg-lime !h-8 !w-8 !text-[0.7rem]">MJ</span>
+      <span class="font-semibold">{person.name}</span>
+      <span class="muted">· © {year} · {person.location}</span>
+    </div>
+    <div class="flex flex-wrap gap-5 mono text-[0.75rem] uppercase tracking-[0.12em]">
+      <a class="hover:underline" href={`mailto:${person.email}`}>Email</a>
+      <a class="hover:underline" href={person.links.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="hover:underline" href={person.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="hover:underline" href={person.links.scholar} target="_blank" rel="noopener">Scholar</a>
+    </div>
   </div>
 </footer>
-<style></style>

@@ -22,7 +22,7 @@ jobs:
         with:
           path: .
           node-version: 20
-          package-manager: pnpm@7
+          package-manager: pnpm@9
 
   deploy:
     needs: build

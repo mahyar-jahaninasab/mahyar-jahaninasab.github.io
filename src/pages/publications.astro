@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PaperCard from "../components/PaperCard.astro";
+import { person, featuredPapers, otherPapers } from "../data/profile";
+const bold = (a) => a.replace(/(M Jahani-Nasab|M Jahaninasab)/, "<b class='text-[color:var(--ink)]'>$1</b>");
+---
+
+<BaseLayout title="Publications | Mahyar Jahani-Nasab">
+  <section class="pt-14">
+    <div><a class="link-mono" href="/#research">← Back</a></div>
+    <div class="tag-num mt-8">Publications</div>
+    <h1 class="h-section mt-6">Research on <span class="serif">planning</span><br />and physics-informed ML.</h1>
+    <p class="lede mt-5">
+      6 peer-reviewed papers and 1 preprint, first author on 5, 61 citations (Google Scholar, Nov 2026).
+      Recent work from the <a class="u text-[color:var(--ink)]" href={person.links.lab} target="_blank" rel="noopener">{person.links.labName}</a>, Monash University.
+    </p>
+
+    <div class="mt-12 space-y-8">
+      {featuredPapers.map((p, i) => <PaperCard p={p} i={i} />)}
+    </div>
+
+    <div class="card-ink mt-10 p-6 sm:p-7">
+      <div class="mono text-[0.72rem] uppercase tracking-[0.16em] muted">Other publications</div>
+      <ul class="mt-2">
+        {otherPapers.map((p, i) => (
+          <li class={`py-3.5 ${i ? "border-t border-dashed" : ""}`} style="border-color: var(--line);">
+            {p.href ? <a class="u font-semibold" href={p.href} target="_blank" rel="noopener">{p.title}</a> : <span class="font-semibold">{p.title}</span>}
+            <div class="mt-1 text-sm muted"><span set:html={bold(p.authors)} /> · <i>{p.venue}</i></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <a class="btn btn-paper mt-8" href={person.links.scholar} target="_blank" rel="noopener">Google Scholar profile →</a>
+  </section>
+</BaseLayout>

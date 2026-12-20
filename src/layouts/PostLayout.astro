@@ -1,43 +1,42 @@
 ---
 import { type BlogSchema } from "../content/config";
 import BaseLayout from "./BaseLayout.astro";
-import dayjs from "dayjs";
-import localizedFormat from "dayjs/plugin/localizedFormat";
+import { Image } from "astro:assets";
+import { person } from "../data/profile";
 
 export interface Props extends BlogSchema {}
 
-const { title, description, pubDate, updatedDate, heroImage, badge, tags = [] } = Astro.props;
-dayjs.extend(localizedFormat);
-const displayDate = dayjs(pubDate).format("ll")
-import { Image } from "astro:assets";
+const { title, description, pubDate, updatedDate, heroImage, tags = [] } = Astro.props;
+const displayDate = pubDate.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
 ---
 
-<BaseLayout title={title} description={description} image={heroImage}, ogType="article">
-  <main class="md:flex md:justify-center">
-    <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
-      {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="w-full mb-6" />}
-      <h1 class="title my-2 text-4xl font-bold">{title}</h1>
-      {pubDate && <time>{displayDate}</time>}
-      <br />
-      {badge && <div class="badge badge-secondary my-1">{badge}</div>}
-      {
-        tags &&
-          tags.map((tag) => (
-            <a href={`/blog/tag/${tag}`} class="badge badge-outline ml-2 no-underline">
-              {tag}
-            </a>
-          ))
-      }
-      {
-        updatedDate && (
-          <div>
-            {" "}
-            Last updated on <time>{updatedDate}</time>{" "}
-          </div>
-        )
-      }
-      <div class="divider my-2"></div>
+<BaseLayout title={`${title} | ${person.name}`} description={description} image={heroImage} ogType="article">
+  <article class="mx-auto max-w-[46rem] pt-12">
+    <a class="link-mono" href="/blog/">← All posts</a>
+    <h1 class="mt-8 text-[2.3rem] font-black leading-[1.05] tracking-[-0.04em] sm:text-[3rem]">{title}</h1>
+    <div class="mono mt-4 flex flex-wrap items-center gap-2 text-[0.72rem] uppercase tracking-[0.14em] muted">
+      <span>{person.name}</span><span>·</span><time>{displayDate}</time>
+      {updatedDate && <span>· updated {updatedDate}</span>}
+    </div>
+    {tags.length > 0 && (
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {tags.map((tag) => <a href={`/blog/tag/${tag}/`} class="tag hover:bg-[color:var(--lime)]">{tag}</a>)}
+      </div>
+    )}
+    {heroImage && (
+      <div class="card-ink mt-8 overflow-hidden">
+        <Image width={920} height={518} format="webp" loading="eager" src={heroImage} alt="" class="w-full object-cover" style="aspect-ratio: 16/9;" />
+      </div>
+    )}
+    <div class="prose prose-lg mt-10 max-w-none prose-img:mx-auto">
       <slot />
-    </article>
-  </main>
+    </div>
+    <div class="banner mt-16 flex flex-col gap-4 px-7 py-7 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <div class="text-lg font-extrabold">{person.name}</div>
+        <div class="opacity-75">{person.role} · {person.focusLine}</div>
+      </div>
+      <a class="btn btn-lime" href="/">About me →</a>
+    </div>
+  </article>
 </BaseLayout>

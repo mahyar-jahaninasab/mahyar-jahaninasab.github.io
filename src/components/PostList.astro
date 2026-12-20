@@ -1,0 +1,21 @@
+---
+import createSlug from "../lib/createSlug";
+const { posts } = Astro.props;
+const fmt = (d) => d.toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+---
+
+<div class="mt-10 space-y-6">
+  {posts.length === 0 && <p class="muted">No posts yet.</p>}
+  {posts.map((post) => (
+    <a href={`/blog/${createSlug(post.data.title, post.slug)}/`} class="card-ink block p-6 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 sm:p-7">
+      <div class="mono text-[0.7rem] uppercase tracking-[0.14em] muted">{fmt(post.data.pubDate)}</div>
+      <h2 class="mt-2 text-[1.35rem] font-extrabold leading-snug tracking-tight">{post.data.title}</h2>
+      <p class="mt-2 leading-relaxed muted line-clamp-3">{post.data.description}</p>
+      {post.data.tags && (
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+        </div>
+      )}
+    </a>
+  ))}
+</div>
